@@ -64,7 +64,7 @@ func CheckoutBooks(c *gin.Context){
 	book,err := GetBooksbyID(id)
 
 	if(err != nil){
-		c.IndentedJSON(http.StatusNotFound,gin.H{"message" : "Book not found"}) 
+		c.IndentedJSON(http.StatusNotFound,gin.H{"message" : "Book not found"})
 		return 
 	}
 
@@ -101,7 +101,7 @@ func GetBooksbyID(id string) (*book, error) {
 	return nil,errors.New("Book Not found")
 }
 
-// The post request implemmentatin
+// The post request implementation
 func CreateBook(c *gin.Context) {
 	var newBook book
 
@@ -113,7 +113,7 @@ func CreateBook(c *gin.Context) {
 }
 
 func main() {
-	//3. First we are goin gto setup our router in main fn which will handle the API routes
+	//3. First we are going to setup our router in main fn which will handle the API routes
 	router := gin.Default()
 	router.GET("/books", Getbooks)
 	router.GET("/books/:id",BooksbyID)
